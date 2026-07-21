@@ -103,7 +103,7 @@ export const students: Student[] = [
   {
     id: "10",
     name: "Brandon Cook",
-    discipline: "Industrial Design",
+    discipline: "Product Design",
     imageHash: "5aca37607feea55dda0c31a57f79c6a0addd0151",
     email: "brandon@iitd.ac.in",
     projectTitle: "Portable Medical Diagnostic Kit",
@@ -123,7 +123,7 @@ export const students: Student[] = [
   {
     id: "12",
     name: "Leo Tanaka",
-    discipline: "Industrial Design",
+    discipline: "Product Design",
     imageHash: "65259ab728f5b13477d7d53e0a5cdfaef262b0b2",
     email: "leo@iitd.ac.in",
     projectTitle: "Sustainable Packaging System",
@@ -163,7 +163,7 @@ export const students: Student[] = [
   {
     id: "16",
     name: "Ethan Brooks",
-    discipline: "Industrial Design",
+    discipline: "Product Design",
     imageHash: "a9553786f9a7713f703662771412e5fd5827253e",
     email: "ethan@iitd.ac.in",
     projectTitle: "Prosthetic Hand Design",

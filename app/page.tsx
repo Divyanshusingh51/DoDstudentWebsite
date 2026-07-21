@@ -1,40 +1,50 @@
-import { students } from "@/lib/data";
-import StudentCard from "@/components/StudentCard";
 import ProgramCard from "@/components/ProgramCard";
 import Reveal from "@/components/Reveal";
+import StudentGallery from "@/components/StudentGallery";
 
 export default function Home() {
   return (
     <main className="min-h-screen bg-cream">
-      {/* Sticky Nav */}
-      <nav className="sticky top-0 z-50 border-b border-cream/10 bg-dark/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-8 py-4 md:px-12">
-          <div className="flex items-center gap-2">
-            <div className="pulse-dot h-3 w-3 rounded-full bg-orange"></div>
-            <p className="font-bold tracking-tight text-cream">DoD</p>
-          </div>
-          <div className="hidden items-center gap-8 font-mono text-xs tracking-widest text-cream/60 md:flex">
-            <a href="#programs" className="link-underline transition-colors hover:text-cream">
-              PROGRAMS
-            </a>
-            <a href="#students" className="link-underline transition-colors hover:text-cream">
-              STUDENTS
-            </a>
-            <a href="#contact" className="link-underline transition-colors hover:text-cream">
-              CONTACT
-            </a>
-          </div>
+      {/* Floating centered pill nav */}
+      <nav className="fixed left-1/2 top-4 z-50 -translate-x-1/2">
+        <div className="flex items-center gap-1 rounded-full border border-white/10 bg-dark/80 px-2 py-1.5 shadow-lg shadow-black/20 backdrop-blur-md">
+          <span className="flex items-center gap-1.5 px-2">
+            <span className="pulse-dot h-2 w-2 rounded-full bg-orange"></span>
+            <span className="text-xs font-bold tracking-tight text-cream">
+              DoD
+            </span>
+          </span>
+          <a
+            href="#programs"
+            className="rounded-full px-3 py-1.5 font-mono text-[11px] tracking-wide text-cream/60 transition-colors hover:bg-white/10 hover:text-cream"
+          >
+            Programs
+          </a>
           <a
             href="#students"
-            className="rounded-full bg-orange px-5 py-2 font-mono text-xs tracking-widest text-cream transition-all duration-300 hover:bg-orangeBright hover:scale-105"
+            className="rounded-full px-3 py-1.5 font-mono text-[11px] tracking-wide text-cream/60 transition-colors hover:bg-white/10 hover:text-cream"
           >
-            EXPLORE →
+            Students
+          </a>
+          <a
+            href="#contact"
+            className="rounded-full px-3 py-1.5 font-mono text-[11px] tracking-wide text-cream/60 transition-colors hover:bg-white/10 hover:text-cream"
+          >
+            Contact
+          </a>
+          <a
+            href="https://design.iitd.ac.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full bg-orange px-3 py-1.5 font-mono text-[11px] tracking-wide text-cream transition-all hover:bg-orangeBright"
+          >
+            IITD ↗
           </a>
         </div>
       </nav>
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-dark px-8 py-24 text-cream md:px-12 md:py-32">
+      <section className="relative overflow-hidden bg-dark px-8 py-28 text-cream md:px-12 md:py-36">
         {/* Ambient glow */}
         <div className="animate-float pointer-events-none absolute -right-32 top-0 h-96 w-96 rounded-full bg-orange/20 blur-3xl" />
         <div className="pointer-events-none absolute -left-32 bottom-0 h-80 w-80 rounded-full bg-orange/10 blur-3xl" />
@@ -44,8 +54,7 @@ export default function Home() {
             SCHOOL OF DESIGN · IIT DELHI
           </p>
           <h1 className="animate-reveal-up mb-6 text-6xl font-black leading-[0.95] md:text-8xl lg:text-9xl">
-            DESIGN{" "}
-            <span className="gradient-text">FUTURE</span>
+            DESIGN <span className="gradient-text">FUTURE</span>
           </h1>
           <p
             className="animate-reveal-up max-w-2xl text-lg leading-relaxed text-cream/70 md:text-xl"
@@ -61,7 +70,7 @@ export default function Home() {
           >
             <a
               href="#students"
-              className="group flex items-center gap-2 rounded-full bg-orange px-7 py-3 font-bold text-cream transition-all duration-300 hover:bg-orangeBright hover:scale-105"
+              className="group flex items-center gap-2 rounded-full bg-orange px-7 py-3 font-bold text-cream transition-all duration-300 hover:scale-105 hover:bg-orangeBright"
             >
               Meet the students
               <span className="transition-transform duration-300 group-hover:translate-x-1">
@@ -69,10 +78,12 @@ export default function Home() {
               </span>
             </a>
             <a
-              href="#programs"
-              className="rounded-full border border-cream/20 px-7 py-3 font-bold text-cream transition-all duration-300 hover:border-cream hover:bg-cream/5"
+              href="https://design.iitd.ac.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 rounded-full border border-cream/20 px-7 py-3 font-bold text-cream transition-all duration-300 hover:border-cream hover:bg-cream/5"
             >
-              View programs
+              Visit design.iitd.ac.in ↗
             </a>
           </div>
         </div>
@@ -85,10 +96,10 @@ export default function Home() {
             <span key={i} className="flex items-center">
               {[
                 "Industrial Design",
+                "Product Design",
                 "Visual Communication",
                 "Interaction Design",
                 "Design Thinking",
-                "Human-Centered",
               ].map((word) => (
                 <span key={word} className="flex items-center">
                   <span className="px-6 text-2xl md:text-3xl">{word}</span>
@@ -100,27 +111,8 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Quote */}
-      <section className="bg-cream px-8 py-20 md:px-12 md:py-28">
-        <div className="mx-auto max-w-6xl">
-          <Reveal>
-            <p className="mb-8 font-mono text-xs font-bold tracking-widest text-orange">
-              A GUIDING BELIEF
-            </p>
-          </Reveal>
-          <Reveal delay={100}>
-            <blockquote className="text-3xl font-black leading-tight text-textDark md:text-5xl">
-              &ldquo;We craft resilient, strategic, and human-centered designers
-              ready to tackle the{" "}
-              <span className="text-orange">complex challenges</span> of the
-              modern industry.&rdquo;
-            </blockquote>
-          </Reveal>
-        </div>
-      </section>
-
       {/* Community */}
-      <section className="border-t border-mutedText/10 bg-cream px-8 py-20 md:px-12 md:py-28">
+      <section className="bg-cream px-8 py-16 md:px-12 md:py-20">
         <div className="mx-auto max-w-6xl">
           <Reveal>
             <h2 className="mb-10 text-4xl font-black leading-tight md:text-5xl">
@@ -130,9 +122,9 @@ export default function Home() {
           </Reveal>
           <Reveal delay={100}>
             <p className="max-w-3xl text-base leading-relaxed text-textDark/70 md:text-lg">
-              The School of Design at IIT Delhi is a multidisciplinary space for
-              experimentation, dialogue, and creation. We believe in design as a
-              tool for social change and technological innovation.
+              The Department of Design at IIT Delhi is a multidisciplinary space
+              for experimentation, dialogue, and creation. We believe in design
+              as a tool for social change and technological innovation.
             </p>
           </Reveal>
 
@@ -140,8 +132,8 @@ export default function Home() {
           <div className="mt-14 grid grid-cols-2 gap-8 md:grid-cols-4">
             {[
               { n: "20", l: "Students" },
+              { n: "4", l: "Disciplines" },
               { n: "2", l: "Programs" },
-              { n: "3", l: "Disciplines" },
               { n: "'24", l: "Class of" },
             ].map((stat, i) => (
               <Reveal key={stat.l} delay={i * 80}>
@@ -159,16 +151,16 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Programs */}
+      {/* Programs — tighter whitespace, sleek cards */}
       <section
         id="programs"
-        className="scroll-mt-20 border-t border-mutedText/10 bg-cream px-8 py-20 md:px-12 md:py-28"
+        className="scroll-mt-20 border-t border-mutedText/10 bg-cream px-8 py-14 md:px-12 md:py-16"
       >
         <div className="mx-auto max-w-6xl">
           <Reveal>
-            <h3 className="mb-12 text-3xl font-black md:text-4xl">Our Programs</h3>
+            <h3 className="mb-8 text-3xl font-black md:text-4xl">Our Programs</h3>
           </Reveal>
-          <div className="grid gap-8 md:grid-cols-2">
+          <div className="grid gap-5 md:grid-cols-2">
             <Reveal>
               <ProgramCard
                 number="01"
@@ -176,7 +168,7 @@ export default function Home() {
                 description="A four-year foundational program in design thinking and craft."
                 bgColor="bg-orange"
                 textColor="text-cream"
-                href="#students"
+                href="https://design.iitd.ac.in/programs-b-des.html"
               />
             </Reveal>
             <Reveal delay={120}>
@@ -186,43 +178,27 @@ export default function Home() {
                 description="An advanced two-year program for design specialization and research."
                 bgColor="bg-darkGray"
                 textColor="text-cream"
-                href="#students"
+                href="https://design.iitd.ac.in/programs-m-des.html"
               />
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* Students */}
+      {/* Students — filterable gallery */}
       <section
         id="students"
-        className="scroll-mt-20 border-t border-mutedText/10 bg-cream px-8 py-20 md:px-12 md:py-28"
+        className="scroll-mt-20 border-t border-mutedText/10 bg-cream px-8 py-16 md:px-12 md:py-20"
       >
         <div className="mx-auto max-w-6xl">
-          <Reveal>
-            <div className="mb-12 flex items-baseline gap-3">
-              <h2 className="text-3xl font-black md:text-4xl">
-                Bachelor Students
-              </h2>
-              <span className="font-mono text-sm text-mutedText md:text-base">
-                ({students.length})
-              </span>
-            </div>
-          </Reveal>
-          <div className="grid grid-cols-2 gap-6 md:grid-cols-4 md:gap-8">
-            {students.map((student, i) => (
-              <Reveal key={student.id} delay={(i % 4) * 80}>
-                <StudentCard student={student} index={i} />
-              </Reveal>
-            ))}
-          </div>
+          <StudentGallery />
         </div>
       </section>
 
       {/* Contact */}
       <section
         id="contact"
-        className="scroll-mt-20 border-t border-mutedText/10 bg-cream px-8 py-20 md:px-12 md:py-28"
+        className="scroll-mt-20 border-t border-mutedText/10 bg-cream px-8 py-16 md:px-12 md:py-20"
       >
         <div className="mx-auto max-w-6xl">
           <Reveal>
@@ -232,14 +208,14 @@ export default function Home() {
           </Reveal>
           <Reveal delay={80}>
             <h2 className="mb-12 text-4xl font-black md:text-5xl">
-              School of Design
+              Department of Design
             </h2>
           </Reveal>
           <div className="grid gap-12 md:grid-cols-2">
             <Reveal delay={120}>
               <div>
                 <p className="mb-2 text-base leading-relaxed text-textDark/70">
-                  Department of Design (DoD Collective)
+                  Department of Design (DoD)
                 </p>
                 <p className="mb-2 text-base leading-relaxed text-textDark/70">
                   Indian Institute of Technology Delhi
@@ -256,25 +232,30 @@ export default function Home() {
                     EMAIL
                   </p>
                   <a
-                    href="mailto:hello@dod.design"
+                    href="mailto:dodoffice@admin.iitd.ac.in"
                     className="link-underline font-bold text-textDark"
                   >
-                    hello@dod.design
+                    dodoffice@admin.iitd.ac.in
                   </a>
                 </div>
                 <div>
                   <p className="mb-1 font-mono text-xs font-bold tracking-widest text-mutedText">
                     PHONE
                   </p>
-                  <p className="font-bold text-textDark">+91 11 2659 1234</p>
+                  <p className="font-bold text-textDark">011-2654 8731</p>
                 </div>
                 <div>
                   <p className="mb-1 font-mono text-xs font-bold tracking-widest text-mutedText">
-                    HOURS
+                    WEBSITE
                   </p>
-                  <p className="font-bold text-textDark">
-                    Mon–Fri 9:00 AM – 5:00 PM
-                  </p>
+                  <a
+                    href="https://design.iitd.ac.in/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-underline font-bold text-textDark"
+                  >
+                    design.iitd.ac.in ↗
+                  </a>
                 </div>
               </div>
             </Reveal>
@@ -282,16 +263,143 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-cream/10 bg-darkFooter px-8 py-12 text-cream md:px-12">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-8 md:flex-row">
-          <div className="flex items-center gap-2">
-            <div className="pulse-dot h-3 w-3 rounded-full bg-orange"></div>
-            <p className="font-bold">DoD Collective</p>
+      {/* Footer with real DoD links */}
+      <footer className="border-t border-cream/10 bg-darkFooter px-8 py-14 text-cream md:px-12">
+        <div className="mx-auto max-w-6xl">
+          <div className="flex flex-col justify-between gap-10 md:flex-row">
+            <div className="max-w-xs">
+              <div className="mb-3 flex items-center gap-2">
+                <div className="pulse-dot h-3 w-3 rounded-full bg-orange"></div>
+                <p className="font-bold">Department of Design · IIT Delhi</p>
+              </div>
+              <p className="text-sm leading-relaxed text-cream/50">
+                A multidisciplinary space for design education at IIT Delhi.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
+              <div>
+                <p className="mb-3 font-mono text-[10px] tracking-widest text-cream/40">
+                  DEPARTMENT
+                </p>
+                <ul className="space-y-2 text-sm">
+                  <li>
+                    <a
+                      href="https://design.iitd.ac.in/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-cream/70 transition-colors hover:text-orange"
+                    >
+                      Home
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://design.iitd.ac.in/programs.html"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-cream/70 transition-colors hover:text-orange"
+                    >
+                      Programs
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://design.iitd.ac.in/people.html"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-cream/70 transition-colors hover:text-orange"
+                    >
+                      People
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <p className="mb-3 font-mono text-[10px] tracking-widest text-cream/40">
+                  ADMISSIONS
+                </p>
+                <ul className="space-y-2 text-sm">
+                  <li>
+                    <a
+                      href="https://design.iitd.ac.in/programs-b-des.html"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-cream/70 transition-colors hover:text-orange"
+                    >
+                      B.Des
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://design.iitd.ac.in/programs-m-des.html"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-cream/70 transition-colors hover:text-orange"
+                    >
+                      M.Des
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://design.iitd.ac.in/latest-news.html"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-cream/70 transition-colors hover:text-orange"
+                    >
+                      Latest News
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <p className="mb-3 font-mono text-[10px] tracking-widest text-cream/40">
+                  CONNECT
+                </p>
+                <ul className="space-y-2 text-sm">
+                  <li>
+                    <a
+                      href="https://in.linkedin.com/company/department-of-design-indian-institute-of-technology-delhi-india"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-cream/70 transition-colors hover:text-orange"
+                    >
+                      LinkedIn ↗
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="mailto:dodoffice@admin.iitd.ac.in"
+                      className="text-cream/70 transition-colors hover:text-orange"
+                    >
+                      Email
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://www.iitd.ac.in/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-cream/70 transition-colors hover:text-orange"
+                    >
+                      IIT Delhi ↗
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
           </div>
-          <p className="text-xs text-cream/50">
-            © 2025 DoD Collective, IIT Delhi
-          </p>
+
+          <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-cream/10 pt-6 md:flex-row">
+            <p className="text-xs text-cream/50">
+              © 2025 Department of Design, IIT Delhi
+            </p>
+            <p className="font-mono text-[10px] tracking-widest text-cream/30">
+              STUDENT SHOWCASE
+            </p>
+          </div>
         </div>
       </footer>
     </main>
