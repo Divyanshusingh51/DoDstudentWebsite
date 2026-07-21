@@ -1,12 +1,15 @@
 "use client";
 
 import { Student } from "@/lib/data";
+import { useRouter } from "next/navigation";
 
 interface StudentCardProps {
   student: Student;
 }
 
 export default function StudentCard({ student }: StudentCardProps) {
+  const router = useRouter();
+
   // Deterministic color from student ID for placeholder photo tile
   const colors = [
     "bg-orange",
@@ -28,8 +31,22 @@ export default function StudentCard({ student }: StudentCardProps) {
     .join("")
     .toUpperCase();
 
+  const handleClick = () => {
+    router.push(`/profile/${student.id}`);
+  };
+
   return (
-    <div className="group cursor-pointer transition-transform hover:scale-105">
+    <div
+      className="group cursor-pointer transition-transform hover:scale-105"
+      onClick={handleClick}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          handleClick();
+        }
+      }}
+    >
       {/* Photo placeholder */}
       <div
         className={`${bgColor} w-full aspect-video rounded-lg flex items-center justify-center mb-4 transition-opacity group-hover:opacity-90`}

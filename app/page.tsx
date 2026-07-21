@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { students } from "@/lib/data";
 import StudentCard from "@/components/StudentCard";
 import ProgramCard from "@/components/ProgramCard";
@@ -88,9 +87,7 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
             {students.map((student) => (
-              <Link key={student.id} href={`/profile/${student.id}`}>
-                <StudentCard student={student} />
-              </Link>
+              <StudentCard key={student.id} student={student} />
             ))}
           </div>
         </div>
