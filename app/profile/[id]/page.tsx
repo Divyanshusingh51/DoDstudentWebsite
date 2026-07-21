@@ -69,11 +69,17 @@ export default async function ProfilePage({ params }: PageProps) {
           {/* Photo */}
           <div className="flex-shrink-0 w-full md:w-80">
             <div
-              className={`${bgColor} w-full aspect-square rounded-lg flex items-center justify-center`}
+              className={`${bgColor} relative w-full aspect-[4/5] md:aspect-square rounded-lg overflow-hidden flex items-center justify-center`}
             >
-              <span className="text-cream text-7xl font-black opacity-40">
+              <span className="absolute text-cream text-7xl font-black opacity-40">
                 {initials}
               </span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`/students/${student.id}.jpg`}
+                alt={student.name}
+                className="absolute inset-0 h-full w-full object-cover object-top"
+              />
             </div>
           </div>
 
